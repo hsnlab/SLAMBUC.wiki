@@ -14,7 +14,7 @@ Functions (Nodes):
 
 Invocations (Edges):
   * `rate` - sum call rate [1/s] (used constant: RATE)
-  * `data` - intermediary data size [MB] (used constant: MEMORY)
+  * `data` - intermediary data size [MB] (used constant: DATA)
 
 One node representing the serverles platform (and its API gateway) is reserved with node ID `P` and must be pesent in the tree structure.
 
@@ -119,4 +119,23 @@ These parameters and their descritpions are collected in the following:
 | exec_calc | _function that calculates the effective runtimes from reference runtime and available CPU cores_ |
 | solver    | _specific solver class (default: COIN-OR CBC)_                                                   |
 
-## Partitioning output format
+## Output format
+
+Returned partitioning is typically accompanied with the optimal (minimal) cost of the partitioning and the calculated latency of the
+critical path, as well.
+
+In pythonic term, partitioning is a list of partition blocks represented by the list of encompassed node IDs (int), i.e., `list[list[int]]`.
+
+Example partitioning of a 10-size tree:
+
+```python
+[[1, 3, 4, 5], [2], [6, 8, 9, 10], [7]]
+```
+
+For the general algorithms considering multiple flavors, the partition blocks are grouped with their assigned flavors, i.e.,
+`list[tuple[list[int], Flavor]]`.
+
+Example partitioning of a 10-size tree with a single flavor with `M=6`, `N=1`, `gamma=1.0`:
+```python
+[([1, 2, 3], F[6,1,1.0]), ([4, 5, 6, 8, 9, 10], F[6,1,1.0]), ([7], F[6,1,1.0])]
+```
