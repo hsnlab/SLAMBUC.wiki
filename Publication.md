@@ -1,9 +1,7 @@
-## Publications
-
 If you use one of our algorithms published in this package or our test harness, please consider citing 
 one of our related works.
 
-#### [Polynomial-time algorithms based on chain-based tree partitioning:](https://doi.org/10.1109/noms56928.2023.10154412)
+### [Polynomial-time algorithms based on chain-based tree partitioning:](https://doi.org/10.1109/noms56928.2023.10154412)
 
 J. Czentye, I. Pelle and B. Sonkoly,
 "Cost-optimal Operation of Latency Constrained Serverless Applications: From Theory to Practice,"
@@ -23,7 +21,7 @@ doi: 10.1109/NOMS56928.2023.10154412.
 }
 ```
 
-#### [Heuristic algorithm for dynamic (re)optimization control loop in edge-could environments:](https://doi.org/10.1109/jiot.2020.3042428)
+### [Heuristic algorithm for dynamic (re)optimization control loop in edge-could environments:](https://doi.org/10.1109/jiot.2020.3042428)
 
 I. Pelle, J. Czentye, J. Dóka, A. Kern, B. P. Gerő and B. Sonkoly,
 "Operating Latency Sensitive Applications on Public Serverless Edge Cloud Platforms,"
@@ -45,7 +43,7 @@ doi: 10.1109/JIOT.2020.3042428.
 }
 ```
 
-#### [Layout optimization for serverless applications over public clouds:](https://doi.org/10.1109/globecom38437.2019.9013988)
+### [Layout optimization for serverless applications over public clouds:](https://doi.org/10.1109/globecom38437.2019.9013988)
 
 J. Czentye, I. Pelle, A. Kern, B. P. Gero, L. Toka and B. Sonkoly,
 "Optimizing Latency Sensitive Applications for Amazon's Public Cloud Platform,"
