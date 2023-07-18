@@ -87,4 +87,36 @@ These parameters and their descritpions are collected in the following:
 | delay     | _invocation delay between blocks_                                                          |
 | unit      | _rounding unit for the cost calculation (default: 100 ms)_                                 |
 
+### Tree algorithms
+
+| Parameter     | Description                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| tree          | _service graph annotated with node runtime(ms), memory(MB) and edge rates and data overheads(ms)_ |
+| root          | _root node of the graph_                                                                          |
+| M             | _upper memory bound of the partition blocks (in MB)_                                              |
+| N             | _upper CPU core bound of the partition blocks_                                                    |
+| L             | _latency limit defined on the critical path (in ms)_                                              |
+| cp_end        | _tail node of the critical path in the form of subchain[root -> cp_end]_                          |
+| delay         | _invocation delay between blocks_                                                                 |
+| flavors       | _list of flavors resources given by the tuple of available (memory, relative CPU cores)_          |
+| timeout       | _time limit in sec_                                                                               |
+| bidirectional | _use bidirectional subcase elimination (may introduce quadratic increase in the worst case)_      |
+| Epsilon       | _weight factor for state space trimming (0 <= Eps < 1, Eps = 0 falls back to exact calc.)_        |
+| Lambda        | _latency factor for state space trimming (0 <= Lambda, Lambda = 0 falls back to exact calc.)_     |
+
+
+### Additional parameters
+
+| Attribute | Description                                                                                      |
+| --------- | ------------------------------------------------------------------------------------------------ |
+| unit      | _rounding unit for the cost calculation (default: 100 ms)_                                       |
+| full      | _return full blocks or just their ending nodes_                                                  |
+| ichains   | _generator of chain partitions_                                                                  |
+| only_cuts | _return the number of cuts instead of the calculated latency_                                    |
+| only_barr | _return the subtree roots (barrier nodes) instead of full node partitioning_                     |
+| partition | _function that partitions chain into blocks wrt. M and L_                                        |
+| barriers  | _function that extracts barrier nodes from partition's returned data structure_                  |
+| exec_calc | _function that calculates the effective runtimes from reference runtime and available CPU cores_ |
+| solver    | _specific solver class (default: COIN-OR CBC)_                                                   |
+
 ## Partitioning output format
