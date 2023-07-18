@@ -1,6 +1,6 @@
  Validation results of a subset of our algorithms with a fully-serialized block execution model,
-which are executed with our [validation script](https://github.com/hsnlab/SLAMBUC/tests/validate_algs.py) using different configurations 
-and a [random-generated input call graph](https://github.com/hsnlab/SLAMBUC/tests/data/graph_test_tree_ser.gml) of size 10.
+which are executed with our [validation script](https://github.com/hsnlab/SLAMBUC/blob/main/tests/validate_algs.py) using different configurations 
+and a [random-generated input call graph](https://github.com/hsnlab/SLAMBUC/blob/main/tests/data/graph_test_tree_ser.gml) of size 10.
 
 Used algorithmic parameters (if applicable):
   * Root node ID (root): 1
