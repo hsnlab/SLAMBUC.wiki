@@ -6,7 +6,7 @@ For the supported serialization formats, refer to the regarding documentation: [
 
 For our test files under the [tests](https://github.com/hsnlab/SLAMBUC/tree/main/tests/data), we use the human-readable Graph Modelling Language (GML) format that has the advantage of modifying attributes on-the-fly.
 
-In input trees single-threaded serverless functions and their relationships are characterized with the following attributes.
+In input trees, single-threaded serverless functions and their relationships are characterized with the following attributes.
 
 Functions (Nodes):
   * `time` - Funtion execution time [ms] (used constant: RUNTIME)
@@ -17,6 +17,10 @@ Invocations (Edges):
   * `data` - intermediary data size [MB] (used constant: DATA)
 
 One node representing the serverles platform (and its API gateway) is reserved with node ID `P` and must be pesent in the tree structure.
+
+For chain algorithms, the restricted subchain is determined with the two bounding nodes `start` and `end`.
+
+For tree algorithms, the critical path is defined as the subpath of the tree from the root node to one of its leaf node `cp_end`. 
 
 ### Minimal example tree
 
