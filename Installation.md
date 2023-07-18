@@ -1,6 +1,4 @@
-## Installation
-
-### Environment
+## Environment
 
 Our implementations require Python3.10 or above. The following code snippet can be used to set up the 
 latest Python environment on Ubuntu.
@@ -11,7 +9,7 @@ sudo apt install python3.11-dev python3.11-dev
 sudo curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.11
 ```
 
-### SLAMBUC package
+## SLAMBUC package
 
 The easiest way to get our algorithms collected in [SLAMBUC](slambuc) is to install the package from
 [PyPI repository](https://pypi.org/project/SLAMBUC/).
@@ -55,7 +53,7 @@ python3.10 -m pip install -U -r requirements_py3.10.txt
 For solving constrained shortest path problems (CSP), we apply solution methods from
 [cspy](https://github.com/torressa/cspy).
 
-### Test harness and performance validation
+## Test harness and performance validation
 
 Our repository contains separate test scripts under the [tests](tests) folder for validating the 
 input/output formats and call parameters. These codes also serve as examples for using the different 
@@ -72,7 +70,7 @@ python3.11 -m pip install slambuc[tests]      # For executing tests
 python3.11 -m pip install slambuc[validation] # For using our test harness framework
 ```
 
-### Development and contribution
+## Development and contribution
 
 If you would like to contribute, add a feature, or just play with the implementations, the development
 environment can be set up with the following commands.
