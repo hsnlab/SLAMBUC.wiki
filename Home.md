@@ -47,4 +47,4 @@ defined as the subchain between the first/front-end function and a predefined le
 
 ## License
 
-SLAMBUC is an open-source software licensed under [Apache 2.0](LICENSE).
+SLAMBUC is an open-source software licensed under Apache 2.0.
