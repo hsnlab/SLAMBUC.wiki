@@ -9,12 +9,12 @@ For our test files under the [tests](https://github.com/hsnlab/SLAMBUC/tree/main
 In input trees, single-threaded serverless functions and their relationships are characterized with the following attributes.
 
 Functions (Nodes):
-  * `time` - Funtion execution time [ms] (used constant: RUNTIME)
-  * `mem` - Memory demands [MB] (used constant: MEMORY)
+  * `time` - Avg. funtion execution time [ms] (used constant: RUNTIME)
+  * `mem`  - Max. memory demands [MB] (used constant: MEMORY)
 
 Invocations (Edges):
-  * `rate` - sum call rate [1/s] (used constant: RATE)
-  * `data` - intermediary data size [MB] (used constant: DATA)
+  * `rate` - Avg. call rate [1/s] (used constant: RATE)
+  * `data` - Max. intermediary data overhead [ms] from _data size * throughput_ (used constant: DATA)
 
 One node representing the serverles platform (and its API gateway) is reserved with node ID `P` and must be pesent in the tree structure.
 
