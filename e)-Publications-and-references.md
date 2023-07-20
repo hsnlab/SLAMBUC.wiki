@@ -1,3 +1,5 @@
+## Publications
+
 If you use one of our algorithms published in this package or our test harness, please consider citing 
 one of our related works.
 
@@ -62,3 +64,24 @@ doi: 10.1109/GLOBECOM38437.2019.9013988.
     doi = {10.1109/GLOBECOM38437.2019.9013988}
 }
 ```
+
+## Other papers referred in the package
+
+* T. Elgamal, A. Sandur, K. Nahrstedt and G. Agha, "Costless: Optimizing Cost of Serverless Computing through Function Fusion and Placement," 
+_2018 IEEE/ACM Symposium on Edge Computing (SEC)_, Seattle, WA, USA, 2018, pp. 300-312, doi:[10.1109/SEC.2018.00029](https://doi.org/10.1109/SEC.2018.00029).
+
+* M. Maravalle, B. Simeone, R. Naldini, "Clustering on trees", _Computational Statistics & Data Analysis_ 24 (2) (1997) 217–234. doi:[10.1016/s0167-9473(96)00062-x](https://doi.org/10.1016/s0167-9473(96)00062-x).
+
+## Referred packages on GitHub 
+
+* [Spår: Cluster Trace Generator](https://github.com/All-less/trace-generator)
+
+* [cspy: A collection of algorithms for the (resource) Constrained Shortest Path (CSP) problem.](https://github.com/torressa/cspy)
+
+## Data sources and published distributions:
+
+* M. Shahrad, R. Fonseca, Í. Goiri, G. Chaudhry, P. Batum, J. Cooke, E. Laureano, C. Tresness, M. Russinovich, and R. Bianchini, "Serverless in the wild: characterizing and optimizing the serverless workload at a large cloud provider", _In Proceedings of the 2020 USENIX Conference on Usenix Annual Technical Conference (USENIX ATC'20)_, USENIX Association, USA, Article 14, 205–218.
+
+* [Alibaba: Overview of Microservices Traces](https://github.com/alibaba/clusterdata/tree/master/cluster-trace-microservices-v2021)
+
+
