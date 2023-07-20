@@ -7,7 +7,7 @@ Used algorithmic parameters (if applicable):
   * Memory limit (M): 6
   * Available vCPU count (N): 1
   * Critical path's end node ID (cp_end): 10 
-  * Latency limit: (L): inf
+  * Latency limit: (L): **500**
   * Platform delay: (delay): 10
   * Bidirectional elimination (bidirectional): True
   * Cost approximation ratio (Epsilon): 0.0
