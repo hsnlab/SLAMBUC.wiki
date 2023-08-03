@@ -28,8 +28,8 @@ Dedicated validation scripts can be found under the [validation](https://github.
 Three different test cases are configured:
 
   * **Performance tests** - Validate scalability of implemented algorithms based on the input tree's size
-  * **Sensitivity tests** - Perform sensitivity tests based on algorithmic parameters, such as $M$, $N$, $L$, etc.
-  * **Cost tests** - Compare optimal solution of exact an polynomial algorithms with implemented approximation and heuristics algorithms
+  * **Sensitivity tests** - Perform sensitivity tests based on [algorithmic parameters](https://github.com/hsnlab/SLAMBUC/wiki/b.-Formats#algorithm-parameters), such as $M$, $N$, $L$, etc.
+  * **Cost tests** - Compare optimal solution of exact and polynomial algorithms with implemented approximation and heuristics algorithms
 
 ### Input trees
 
