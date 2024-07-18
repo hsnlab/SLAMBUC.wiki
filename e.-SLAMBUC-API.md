@@ -24,6 +24,12 @@
   * [recreate\_blocks\_from\_xmatrix](#slambuc.alg.chain.ser.ilp.recreate_blocks_from_xmatrix)
   * [extract\_blocks\_from\_xmatrix](#slambuc.alg.chain.ser.ilp.extract_blocks_from_xmatrix)
 * [slambuc.alg.chain.ser](#slambuc.alg.chain.ser)
+* [slambuc.alg.chain.sp.min](#slambuc.alg.chain.sp.min)
+  * [encode\_blk](#slambuc.alg.chain.sp.min.encode_blk)
+  * [decode\_blk](#slambuc.alg.chain.sp.min.decode_blk)
+  * [hop\_limited\_shortest\_path](#slambuc.alg.chain.sp.min.hop_limited_shortest_path)
+  * [sp\_chain\_partitioning](#slambuc.alg.chain.sp.min.sp_chain_partitioning)
+* [slambuc.alg.chain.sp](#slambuc.alg.chain.sp)
 * [slambuc.alg.chain](#slambuc.alg.chain)
 * [slambuc.alg.chain.dp.greedy](#slambuc.alg.chain.dp.greedy)
   * [ichain\_blocks](#slambuc.alg.chain.dp.greedy.ichain_blocks)
@@ -146,8 +152,8 @@
     * [cost](#slambuc.alg.tree.dp.meta.TPart.cost)
   * [meta\_tree\_partitioning](#slambuc.alg.tree.dp.meta.meta_tree_partitioning)
 * [slambuc.alg.tree.dp.seq\_state](#slambuc.alg.tree.dp.seq_state)
-  * [cacheless\_chain\_partitioning](#slambuc.alg.tree.dp.seq_state.cacheless_chain_partitioning)
-  * [stateful\_chain\_partitioning](#slambuc.alg.tree.dp.seq_state.stateful_chain_partitioning)
+  * [cacheless\_path\_tree\_partitioning](#slambuc.alg.tree.dp.seq_state.cacheless_path_tree_partitioning)
+  * [stateful\_path\_tree\_partitioning](#slambuc.alg.tree.dp.seq_state.stateful_path_tree_partitioning)
 * [slambuc.alg.tree.dp](#slambuc.alg.tree.dp)
 * [slambuc.alg.tree.par.pseudo\_mp](#slambuc.alg.tree.par.pseudo_mp)
   * [pseudo\_par\_mp\_ltree\_partitioning](#slambuc.alg.tree.par.pseudo_mp.pseudo_par_mp_ltree_partitioning)
@@ -177,7 +183,9 @@
   * [get\_bounded\_greedy\_block](#slambuc.alg.ext.greedy.get_bounded_greedy_block)
   * [min\_weight\_greedy\_partitioning](#slambuc.alg.ext.greedy.min_weight_greedy_partitioning)
   * [get\_feasible\_cpath\_split](#slambuc.alg.ext.greedy.get_feasible_cpath_split)
+  * [get\_min\_cpath\_split](#slambuc.alg.ext.greedy.get_min_cpath_split)
   * [min\_weight\_partition\_heuristic](#slambuc.alg.ext.greedy.min_weight_partition_heuristic)
+  * [min\_lat\_partition\_heuristic](#slambuc.alg.ext.greedy.min_lat_partition_heuristic)
 * [slambuc.alg.ext.baseline](#slambuc.alg.ext.baseline)
   * [baseline\_singleton\_partitioning](#slambuc.alg.ext.baseline.baseline_singleton_partitioning)
   * [baseline\_no\_partitioning](#slambuc.alg.ext.baseline.baseline_no_partitioning)
@@ -306,6 +314,7 @@
 * [slambuc.misc.util](#slambuc.misc.util)
   * [get\_cplex\_path](#slambuc.misc.util.get_cplex_path)
   * [get\_cpo\_path](#slambuc.misc.util.get_cpo_path)
+  * [get\_glpk\_path](#slambuc.misc.util.get_glpk_path)
   * [is\_compatible](#slambuc.misc.util.is_compatible)
   * [get\_chain\_k\_min](#slambuc.misc.util.get_chain_k_min)
   * [get\_chain\_c\_min](#slambuc.misc.util.get_chain_c_min)
@@ -356,7 +365,7 @@
 class Flavor(typing.NamedTuple)
 ```
 
-Store subtree partitioning attributes for a given subcase
+Store subtree partitioning attributes for a given subcase.
 
 <a id="slambuc.alg.service.common.Flavor.mem"></a>
 
@@ -385,7 +394,7 @@ Relative cost factor
 def name() -> str
 ```
 
-String representation of the given flavor
+String representation of the given flavor.
 
 <a id="slambuc.alg.service"></a>
 
@@ -723,6 +732,114 @@ partition blocks
 
 # slambuc.alg.chain.ser
 
+<a id="slambuc.alg.chain.sp.min"></a>
+
+# slambuc.alg.chain.sp.min
+
+<a id="slambuc.alg.chain.sp.min.encode_blk"></a>
+
+#### encode\_blk
+
+```python
+def encode_blk(b: int | str, w: int | str) -> str
+```
+
+Encode node blocks as str.
+
+**Arguments**:
+
+- `b`: barrier node
+- `w`: ending node
+
+**Returns**:
+
+encoded blk
+
+<a id="slambuc.alg.chain.sp.min.decode_blk"></a>
+
+#### decode\_blk
+
+```python
+def decode_blk(s: str) -> tuple[str, str]
+```
+
+Decode encoded block str.
+
+**Arguments**:
+
+- `s`: encoded str
+
+**Returns**:
+
+tuple of block barrier and ending nodes
+
+<a id="slambuc.alg.chain.sp.min.hop_limited_shortest_path"></a>
+
+#### hop\_limited\_shortest\_path
+
+```python
+def hop_limited_shortest_path(
+        dag: nx.DiGraph,
+        source: str | int,
+        target: str | int,
+        max_hops: int = math.inf) -> tuple[int, int, list[int | str]]
+```
+
+Calculate the shortest path in graph 'dag' between 'source' and 'target' with the hop limit 'max_hops'.
+
+**Arguments**:
+
+- `dag`: state graph
+- `source`: start node in 'dag'
+- `target`: end node in 'dag'
+- `max_hops`: hop limit of for the path
+
+**Returns**:
+
+calculated sum weights, hop count, nodes of the shortest path
+
+<a id="slambuc.alg.chain.sp.min.sp_chain_partitioning"></a>
+
+#### sp\_chain\_partitioning
+
+```python
+def sp_chain_partitioning(runtime: list,
+                          memory: list,
+                          rate: list,
+                          M: int = math.inf,
+                          N: int = math.inf,
+                          L: int = math.inf,
+                          delay: int = 1,
+                          unit: int = 100,
+                          **kwargs) -> T_RESULTS
+```
+
+Calculates minimal-cost partitioning of a chain based on the node properties of *running time*, *memory usage* and
+
+*invocation rate* with respect to an upper bound **M** on the total memory of blocks and a latency constraint **L**
+defined on the subchain between *start* and *end* nodes.
+
+Partitioning is based on the shortest path calculation of the state graph of feasible blocks.
+
+**Arguments**:
+
+- `runtime`: running times in ms
+- `memory`: memory requirements in MB
+- `rate`: avg. rate of function invocations
+- `M`: upper memory bound of the partition blocks (in MB)
+- `N`: upper CPU core bound of the partition blocks
+- `L`: latency limit defined on the critical path in the form of subchain[start -> end] (in ms)
+- `delay`: invocation delay between blocks
+- `unit`: rounding unit for the cost calculation (default: 100 ms)
+
+**Returns**:
+
+tuple of barrier nodes, sum cost of the partitioning, and the calculated edge cuts
+
+<a id="slambuc.alg.chain.sp"></a>
+
+# slambuc.alg.chain.sp
+
 <a id="slambuc.alg.chain"></a>
 
 # slambuc.alg.chain
@@ -740,7 +857,7 @@ def ichain_blocks(memory: list[int], rate: list[int], N: int,
                   M: int) -> T_PART_GEN
 ```
 
-Calculates all combination of chain cuts with respect to *memory* and *rate* values and the constraint **M**.
+Calculates all combinations of chain cuts with respect to *memory* and *rate* values and the constraint **M**.
 
 The calculation is improved compared to brute force to only start calculating cuts from minimal cut size *c_min*.
 
@@ -2116,6 +2233,7 @@ def build_greedy_tree_mtx_model(
     M: int = math.inf,
     L: int = math.inf,
     cpath: set[int] = frozenset(),
+    subchains: bool = False,
     delay: int = 1
 ) -> tuple[lp.LpProblem, dict[int, dict[int, lp.LpVariable]]]
 ```
@@ -2139,6 +2257,7 @@ def build_tree_mtx_model(
     M: int = math.inf,
     L: int = math.inf,
     cpath: set[int] = frozenset(),
+    subchains: bool = False,
     delay: int = 1
 ) -> tuple[lp.LpProblem, dict[int, dict[int, lp.LpVariable]]]
 ```
@@ -2162,6 +2281,7 @@ def tree_mtx_partitioning(tree: nx.DiGraph,
                           L: int = math.inf,
                           cp_end: int = None,
                           delay: int = 1,
+                          subchains: bool = False,
                           solver: lp.LpSolver = None,
                           timeout: int = None,
                           **lpargs) -> T_RESULTS
@@ -2179,6 +2299,7 @@ Block metrics are calculated based on serialized execution platform model.
 - `L`: latency limit defined on the critical path (in ms)
 - `cp_end`: tail node of the critical path in the form of subchain[root -> c_pend]
 - `delay`: invocation delay between blocks
+- `subchains`: only subchain blocks are considered (path-tree)
 - `solver`: specific solver class (default: COIN-OR CBC)
 - `timeout`: time limit in sec
 - `lpargs`: additional LP solver parameters
@@ -2237,6 +2358,7 @@ def all_tree_mtx_partitioning(tree: nx.DiGraph,
                               L: int = math.inf,
                               cp_end: int = None,
                               delay: int = 1,
+                              subchains: bool = False,
                               solver: lp.LpSolver = None,
                               timeout: int = None,
                               **lpargs) -> tuple[list[list[int]], int, int]
@@ -2254,6 +2376,7 @@ Block metrics are calculated based on serialized execution platform model.
 - `L`: latency limit defined on the critical path (in ms)
 - `cp_end`: tail node of the critical path in the form of subchain[root -> c_pend]
 - `delay`: invocation delay between blocks
+- `subchains`: only subchain blocks are considered (path-tree)
 - `solver`: specific solver class (default: COIN-OR CBC)
 - `timeout`: time limit in sec
 - `lpargs`: additional LP solver parameters
@@ -2387,6 +2510,7 @@ def build_gen_tree_mtx_model(
                                         int] = lambda i, t, n: t,
     L: int = math.inf,
     cp_end: int = None,
+    subchains: bool = False,
     delay: int = 1
 ) -> tuple[lp.LpProblem, dict[int, dict[int, dict[int, lp.LpVariable]]]]
 ```
@@ -2409,6 +2533,7 @@ def tree_gen_mtx_partitioning(tree: nx.DiGraph,
                                   [int, int, int], int] = lambda i, t, n: t,
                               L: int = math.inf,
                               cp_end: int = None,
+                              subchains: bool = False,
                               delay: int = 1,
                               solver: lp.LpSolver = None,
                               timeout: int = None,
@@ -2425,6 +2550,7 @@ Calculate minimal-cost partitioning of a tree based on matrix LP formulation and
 - `exec_calc`: function that calculates the effective runtimes from reference runtime and available CPU cores
 - `L`: latency limit defined on the critical path (in ms)
 - `cp_end`: tail node of the critical path in the form of subchain[root -> c_pend]
+- `subchains`: only subchain blocks are considered (path-tree)
 - `delay`: invocation delay between blocks
 - `solver`: specific solver class (default: COIN-OR CBC)
 - `timeout`: time limit in sec
@@ -2466,6 +2592,7 @@ def all_gen_tree_mtx_partitioning(tree: nx.DiGraph,
                                       int] = lambda i, t, n: t,
                                   L: int = math.inf,
                                   cp_end: int = None,
+                                  subchains: bool = False,
                                   delay: int = 1,
                                   solver: lp.LpSolver = None,
                                   timeout: int = None,
@@ -2482,6 +2609,7 @@ Calculate all minimal-cost partitioning variations of a tree based on matrix ILP
 - `exec_calc`: function that calculates the effective runtimes from reference runtime and available CPU cores
 - `L`: latency limit defined on the critical path (in ms)
 - `cp_end`: tail node of the critical path in the form of subchain[root -> c_pend]
+- `subchains`: only subchain blocks are considered (path-tree)
 - `delay`: invocation delay between blocks
 - `solver`: specific solver class (default: COIN-OR CBC)
 - `timeout`: time limit in sec
@@ -2917,19 +3045,19 @@ tuple of barrier nodes, sum cost of the partitioning, and optimal number of cuts
 
 # slambuc.alg.tree.dp.seq\_state
 
-<a id="slambuc.alg.tree.dp.seq_state.cacheless_chain_partitioning"></a>
+<a id="slambuc.alg.tree.dp.seq_state.cacheless_path_tree_partitioning"></a>
 
-#### cacheless\_chain\_partitioning
+#### cacheless\_path\_tree\_partitioning
 
 ```python
-def cacheless_chain_partitioning(tree: nx.DiGraph,
-                                 root: int = 1,
-                                 M: int = math.inf,
-                                 N: int = 1,
-                                 L: int = math.inf,
-                                 cp_end: int = None,
-                                 delay: int = 1,
-                                 valid: bool = True) -> T_RESULTS
+def cacheless_path_tree_partitioning(tree: nx.DiGraph,
+                                     root: int = 1,
+                                     M: int = math.inf,
+                                     N: int = 1,
+                                     L: int = math.inf,
+                                     cp_end: int = None,
+                                     delay: int = 1,
+                                     valid: bool = True) -> T_RESULTS
 ```
 
 Calculates minimal-cost partitioning using *seq_tree_partitioning* without considering data externalization.
@@ -2949,18 +3077,18 @@ Calculates minimal-cost partitioning using *seq_tree_partitioning* without consi
 
 tuple of optimal partition, sum cost of the partitioning, and optimal number of cuts
 
-<a id="slambuc.alg.tree.dp.seq_state.stateful_chain_partitioning"></a>
+<a id="slambuc.alg.tree.dp.seq_state.stateful_path_tree_partitioning"></a>
 
-#### stateful\_chain\_partitioning
+#### stateful\_path\_tree\_partitioning
 
 ```python
-def stateful_chain_partitioning(tree: nx.DiGraph,
-                                root: int = 1,
-                                M: int = math.inf,
-                                N: int = 1,
-                                L: int = math.inf,
-                                cp_end: int = None,
-                                delay: int = 1) -> T_RESULTS
+def stateful_path_tree_partitioning(tree: nx.DiGraph,
+                                    root: int = 1,
+                                    M: int = math.inf,
+                                    N: int = 1,
+                                    L: int = math.inf,
+                                    cp_end: int = None,
+                                    delay: int = 1) -> T_RESULTS
 ```
 
 Calculates minimal-cost partitioning using *seq_tree_partitioning* while considering data implicit state
@@ -3376,6 +3504,7 @@ def build_greedy_par_tree_mtx_model(
     L: int = math.inf,
     N: int = 1,
     cpath: set[int] = frozenset(),
+    subchains: bool = False,
     delay: int = 1
 ) -> tuple[lp.LpProblem, dict[int, dict[int, lp.LpVariable]]]
 ```
@@ -3398,6 +3527,7 @@ def build_par_tree_mtx_model(
     L: int = math.inf,
     N: int = 1,
     cpath: set[int] = frozenset(),
+    subchains: bool = False,
     delay: int = 1
 ) -> tuple[lp.LpProblem, dict[int, dict[int, lp.LpVariable]]]
 ```
@@ -3420,6 +3550,7 @@ def tree_par_mtx_partitioning(tree: nx.DiGraph,
                               N: int = 1,
                               cp_end: int = None,
                               delay: int = 1,
+                              subchains: bool = False,
                               solver: lp.LpSolver = None,
                               timeout: int = None,
                               **lpargs) -> T_RESULTS
@@ -3437,6 +3568,7 @@ Block metrics are calculated based on parallelized execution platform model.
 - `L`: latency limit defined on the critical path (in ms)
 - `N`: available CPU  core count
 - `cp_end`: tail node of the critical path in the form of subchain[root -> c_pend]
+- `subchains`: only subchain blocks are considered (path-tree)
 - `delay`: invocation delay between blocks
 - `solver`: specific solver class (default: COIN-OR CBC)
 - `timeout`: time limit in sec
@@ -3458,6 +3590,7 @@ def all_par_tree_mtx_partitioning(tree: nx.DiGraph,
                                   N: int = 1,
                                   cp_end: int = None,
                                   delay: int = 1,
+                                  subchains: bool = False,
                                   solver: lp.LpSolver = None,
                                   timeout: int = None,
                                   **lpargs) -> list[T_RESULTS]
@@ -3473,6 +3606,7 @@ Calculate all minimal-cost partitioning variations of a tree based on matrix ILP
 - `L`: latency limit defined on the critical path (in ms)
 - `N`: available CPU  core count
 - `cp_end`: tail node of the critical path in the form of subchain[root -> c_pend]
+- `subchains`: only subchain blocks are considered (path-tree)
 - `delay`: invocation delay between blocks
 - `solver`: specific solver class (default: COIN-OR CBC)
 - `timeout`: time limit in sec
@@ -3583,6 +3717,36 @@ Calculate feasible splitting of the critical path that meets given memory *M* an
 
 set of barrier nodes of calculated critical path blocks
 
+<a id="slambuc.alg.ext.greedy.get_min_cpath_split"></a>
+
+#### get\_min\_cpath\_split
+
+```python
+def get_min_cpath_split(tree: nx.DiGraph,
+                        root: int,
+                        cp_end: int,
+                        M: int,
+                        L: int,
+                        N: int = 1,
+                        delay: int = 1) -> set[int]
+```
+
+Calculate min-latency splitting of the critical path that meets given memory *M* and latency *L* limits.
+
+**Arguments**:
+
+- `tree`: service graph annotated with node runtime(ms), edge rate and edge data unit size
+- `root`: root node of the tree
+- `cp_end`: tail node of the critical path in the form of subchain[root -> cp_end]
+- `M`: upper memory bound of the partition blocks in MB
+- `L`: latency limit defined on the critical path in ms
+- `N`: available CPU core count
+- `delay`: invocation delay between blocks
+
+**Returns**:
+
+set of barrier nodes of calculated critical path blocks
+
 <a id="slambuc.alg.ext.greedy.min_weight_partition_heuristic"></a>
 
 #### min\_weight\_partition\_heuristic
@@ -3601,6 +3765,44 @@ def min_weight_partition_heuristic(tree: nx.DiGraph,
 Greedy heuristic algorithm to calculate partitioning of the given *tree* regarding the given memory *M* and
 
 latency *L* limits.
+It uses a greedy approach to calculate a low-cost critical path cut (might miss feasible solutions).
+It may conclude the partitioning problem infeasible despite there exist one with large costs.
+
+**Arguments**:
+
+- `tree`: service graph annotated with node runtime(ms), edge rate and edge data unit size
+- `root`: root node of the tree
+- `M`: upper memory bound of the partition blocks in MB
+- `L`: latency limit defined on the critical path in ms
+- `N`: available CPU core count
+- `cp_end`: tail node of the critical path in the form of subchain[root -> cp_end]
+- `delay`: invocation delay between blocks
+- `metrics`: return calculated sum cost and critical path latency
+
+**Returns**:
+
+tuple of derived partitioning, sum cost, and the latency on the critical path (root, cp_end)
+
+<a id="slambuc.alg.ext.greedy.min_lat_partition_heuristic"></a>
+
+#### min\_lat\_partition\_heuristic
+
+```python
+def min_lat_partition_heuristic(tree: nx.DiGraph,
+                                root: int = 1,
+                                M: int = math.inf,
+                                L: int = math.inf,
+                                N: int = 1,
+                                cp_end: int = None,
+                                delay: int = 1,
+                                metrics: bool = True) -> T_RESULTS
+```
+
+Greedy heuristic algorithm to calculate partitioning of the given *tree* regarding the given memory *M* and
+
+latency *L* limits.
+It uses Dijkstra's algorithm to calculate the critical path cut with the lowest latency (might be expensive).
+It always returns a latency-feasible solution if it exists.
 
 **Arguments**:
 
@@ -4054,7 +4256,7 @@ def verify_limits(tree: nx.DiGraph, cpath: set[int], M: int | float,
                   L: int | float) -> tuple[bool, bool]
 ```
 
-Verify that given limits *M*, *L*, and *N* based on the given *tree* allow feasible solution.
+Verify that given limits *M* and *L* based on the given *tree* allow feasible solution.
 
 **Arguments**:
 
@@ -5498,7 +5700,7 @@ generator of attributes
 #### get\_faas\_tree
 
 ```python
-def get_faas_tree(n: int, Alpha: float, a: float) -> nx.DiGraph
+def get_faas_tree(n: int, Alpha: float = 1.0, a: float = 0.0) -> nx.DiGraph
 ```
 
 Generate service tree with attributes drawn from the predefined distributions.
@@ -5985,6 +6187,20 @@ def get_cpo_path() -> str
 ```
 
 Return local CPO path.
+
+**Returns**:
+
+path
+
+<a id="slambuc.misc.util.get_glpk_path"></a>
+
+#### get\_glpk\_path
+
+```python
+def get_glpk_path() -> str
+```
+
+Return local GLPK path.
 
 **Returns**:
 
